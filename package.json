@@ -1,0 +1,75 @@
+{
+  "name": "vortex-q8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --win nsis --config.directories.output=release-dist",
+    "dist:new": "electron-vite build && node -e \"const { spawnSync } = require('node:child_process'); const out = 'release-dist-' + Date.now(); console.log('Output:', out); const r = spawnSync('electron-builder', ['--win','nsis','--config.directories.output=' + out], { stdio: 'inherit', shell: true }); if (r.error) console.error(r.error); process.exit(r.status ?? 1);\"",
+    "create:vpack": "node scripts/create-vpack.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "electron-updater": "^6.6.2",
+    "framer-motion": "^12.38.0",
+    "fs-extra": "^11.3.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "yauzl": "^3.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^41.2.2",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "eslint": "^10.2.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.0",
+    "vite": "^7.3.2"
+  },
+  "build": {
+    "appId": "com.vortexq8.installer",
+    "productName": "Vortex Q8",
+    "directories": {
+      "output": "release"
+    },
+    "publish": [
+      {
+        "provider": "github"
+      }
+    ],
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}
